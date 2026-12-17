@@ -11,7 +11,7 @@
                    'sha256-kaouYJAIHCGZEX3QQ5aYBGaW6I7kANI4pbdoRaEyKqI='
                    'sha256-GHKnHFBaR7Rv5JGmvGDphkU19yyxMQUlbF88zjX3KnM='
                    'sha256-Yj4DZUdQCm+g4C4+pWTkAgvt3aa+xbCahlOqyGlBTj8='
-                   'sha256-Y0abNpsayf0eXC1DgC3+wnTuwjwLSor+U/VMEmZw9rA=';
+                   'sha256-n7aVuLkJe51yHneaqTM350mo44e9iU1uZZh8HX3cZpA=';
         style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
         font-src https://fonts.gstatic.com;
         img-src 'self' data:;
@@ -1686,13 +1686,16 @@ function unlockScroll() {
         body.style.right        = '';
         body.style.width        = '';
         body.style.paddingRight = '';
-        window.scrollTo(0, _scrollLockY);
+        /* 'instant' overrides the page-wide smooth scrolling, which would
+           otherwise replay the whole page from the top on every close. */
+        window.scrollTo({ top: _scrollLockY, left: 0, behavior: 'instant' });
     }
 }
 
 function openModal(id) {
     const modal   = document.getElementById(id);
     const content = modal.querySelector('.modal-content');
+    if (modal.dataset.closing) return;
     _lastFocus    = document.activeElement;
 
     modal.classList.remove('hidden');
@@ -1711,12 +1714,17 @@ function openModal(id) {
 function closeModal(id) {
     const modal   = document.getElementById(id);
     const content = modal.querySelector('.modal-content');
+    /* Ignore open/close requests during the fade-out: reopening mid-fade
+       would hide the window but leave the page scroll-locked. */
+    if (modal.dataset.closing) return;
+    modal.dataset.closing = 'true';
     modal.classList.add('opacity-0');
     content.classList.remove('scale-100');
     content.classList.add('scale-95');
     setTimeout(() => {
         modal.classList.add('hidden');
         modal.classList.remove('flex');
+        delete modal.dataset.closing;
         unlockScroll();
     }, 300);
     if (_lastFocus) { _lastFocus.focus(); _lastFocus = null; }
@@ -1798,6 +1806,7 @@ mobileMenu.querySelectorAll('a[href]').forEach(link => link.addEventListener('cl
 const nav = document.getElementById('main-nav');
 
 function updateNav() {
+    if (_scrollLocks > 0) return; /* scrollY reads 0 while the page is pinned */
     nav.classList.toggle('scrolled', window.scrollY > 60);
 }
 window.addEventListener('scroll', updateNav, { passive: true });
@@ -1815,6 +1824,7 @@ if (progressBar) {
     let progressQueued = false;
 
     function renderProgress() {
+        if (_scrollLocks > 0) { progressQueued = false; return; }
         const doc = document.documentElement;
         const max = doc.scrollHeight - doc.clientHeight;
         const ratio = max > 0 ? Math.min(doc.scrollTop / max, 1) : 0;
