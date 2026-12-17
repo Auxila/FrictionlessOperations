@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll) publishing controls
+include:
+  - .well-known
+exclude:
+  - README.md
