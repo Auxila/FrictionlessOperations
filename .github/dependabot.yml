@@ -12,6 +12,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    # Tailwind 4 rewrites how styles are configured; moving to it is a planned
+    # rebuild, not a routine bump. Remove this rule when that work starts.
+    ignore:
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
     groups:
       site:
         patterns: ['*']
