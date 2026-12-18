@@ -1,0 +1,75 @@
+# Deploys site/dist to GitHub Pages. Before the first run, Settings → Pages → Source must be "GitHub Actions".
+# The Cloudflare job (and the staging target) are added at P2-10.
+name: deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7 9 2 1 *'            # 2 January rebuild: copyright year and sitemap lastmod
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --prefix site
+      - run: npx --prefix site playwright install --with-deps chromium
+      - name: Build and gate (never deploy an unchecked artefact)
+        working-directory: site
+        run: npm run check
+        env:
+          CSP_REPORT_URL: ${{ vars.CSP_REPORT_URL }}
+      - name: Pages artefact
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/dist
+          include-hidden-files: true       # REQUIRED: publishes /.well-known/security.txt
+
+  deploy-pages:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  smoke:
+    needs: deploy-pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      D: frictionlessoperations.com
+      V: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --prefix site
+      - run: npx --prefix site playwright install --with-deps chromium
+      - name: Production smoke (GitHub Pages sends no headers, so meta CSP only)
+        run: |
+          sleep 60
+          node site/tools/smoke-prod.mjs --base "https://$D" --expect-build "$V" --meta-only

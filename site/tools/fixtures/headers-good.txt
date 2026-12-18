@@ -1,0 +1,16 @@
+/*
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+
+/
+  ! Content-Security-Policy
+  ! Cache-Control
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-x'; frame-ancestors 'none'
+  Cache-Control: no-cache, no-transform
+
+/privacy/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+
+/assets/*
+  Cache-Control: public, max-age=604800

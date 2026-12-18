@@ -1,0 +1,46 @@
+# Rendered by build.mjs into .build/_headers; copied into dist/ only by the Cloudflare deploy job (P2-10),
+# so GitHub Pages never serves it as a file.
+# HSTS comes from the Cloudflare zone; the next line is emitted only if HSTS_VALUE is set (fallback, plan §5.1.2).
+# /* must stay the FIRST rule: later CSP rules detach its default CSP with "! Content-Security-Policy".
+/*
+  Strict-Transport-Security: {{HSTS_VALUE}}
+  Content-Security-Policy: {{DEFAULT_CSP}}
+  {{STAGING_ROBOTS}}
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  Reporting-Endpoints: csp-endpoint="{{REPORT_URL}}"
+
+{{CSP_RULES}}
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/og-image-v2.jpg
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
+
+/favicon.ico
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
+/icon.svg
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
+/apple-touch-icon.png
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
+/.well-known/*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=86400
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8

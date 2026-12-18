@@ -3,3 +3,5 @@ include:
   - .well-known
 exclude:
   - README.md
+  - site
+  - .github

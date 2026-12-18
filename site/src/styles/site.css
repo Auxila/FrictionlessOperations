@@ -1,0 +1,633 @@
+/* Fixed nav (top) and sticky CTA (bottom) never cover a focused control (WCAG 2.4.11). */
+html { scroll-padding-top: 6rem; scroll-padding-bottom: 5rem; }
+
+body {
+    background-color: #f8fafc;
+    color: #334155;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ══ Keyboard focus ring ════════════════════════════
+   Navy outline on light backgrounds; gold only inside dark
+   sections, where navy would vanish (WCAG 1.4.11, 3:1). */
+*:focus-visible {
+    outline: 2px solid #0f172a;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+.dark-ctx *:focus-visible,
+#main-nav:not(.scrolled) *:focus-visible,
+.skip-link:focus-visible {
+    outline-color: #d4af37;
+}
+*:focus:not(:focus-visible) { outline: none; }
+
+/* ══ Skip-to-content link ═══════════════════════════
+   Hidden until keyboard-focused. Satisfies WCAG 2.4.1
+   by letting keyboard users bypass the fixed navigation. */
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: #0f172a;
+    color: #d4af37;
+    padding: 0.75rem 1.25rem;
+    border-radius: 2px;
+    z-index: 200;
+    text-decoration: none;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transform: translate3d(0, -160px, 0);
+    transition: transform 0.2s var(--drag);
+}
+.skip-link:focus {
+    transform: translate3d(0, 0, 0);
+}
+
+/* ══ Hero ══════════════════════════════════════════ */
+.hero-section {
+    background-color: #0f172a;
+    background-image:
+        radial-gradient(circle at 75% 20%, rgba(212,175,55,0.09) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(212,175,55,0.04) 0%, transparent 40%);
+}
+.hero-grid {
+    background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 64px 64px;
+}
+.hero-grain { position: relative; }
+.hero-grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("/assets/img/grain.svg");
+    opacity: 0.45;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 0;
+}
+.hero-grain > * { position: relative; z-index: 1; }
+
+/* ══ Scroll-Aware Navigation ═══════════════════════ */
+#main-nav {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    transition:
+        background-color 0.4s ease,
+        border-bottom-color 0.4s ease,
+        backdrop-filter 0.4s ease;
+}
+#main-nav.scrolled {
+    background-color: rgba(255,255,255,0.97);
+    border-bottom-color: #e2e8f0;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+.nav-logo       { color: #ffffff;               transition: color 0.3s ease; }
+.nav-logo-sub   { color: rgba(255,255,255,0.4); transition: color 0.3s ease; }
+#main-nav.scrolled .nav-logo     { color: #0f172a; }
+#main-nav.scrolled .nav-logo-sub { color: #64748b; }
+.nav-link { color: rgba(255,255,255,0.72); transition: color 0.3s ease; }
+.nav-link:hover { color: #d4af37; }
+#main-nav.scrolled .nav-link       { color: #475569; }
+#main-nav.scrolled .nav-link:hover { color: #0f172a; }
+.nav-email { color: rgba(255,255,255,0.68); transition: color 0.3s ease; font-size: 0.75rem; }
+.nav-email:hover { color: #ffffff; }
+#main-nav.scrolled .nav-email       { color: #475569; }
+#main-nav.scrolled .nav-email:hover { color: #0f172a; }
+.nav-cta {
+    border: 1px solid rgba(212,175,55,0.5);
+    color: #d4af37;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2px;
+    font-size: 0.875rem;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+.nav-cta:hover { background-color: #d4af37; color: #0f172a; }
+#main-nav.scrolled .nav-cta       { background-color: #0f172a; border-color: #0f172a; color: #ffffff; }
+#main-nav.scrolled .nav-cta:hover { background-color: #1e293b; box-shadow: 0 4px 12px rgba(15,23,42,0.18); }
+#nav-hamburger { color: rgba(255,255,255,0.85); transition: color 0.3s ease; }
+#main-nav.scrolled #nav-hamburger { color: #0f172a; }
+
+/* ══ Buttons ════════════════════════════════════════ */
+.btn-primary {
+    background-color: #0f172a; color: #ffffff;
+    border: 1px solid #0f172a;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+    background-color: #1e293b;
+    box-shadow: 0 4px 12px rgba(15,23,42,0.18);
+}
+.btn-gold {
+    background-color: #d4af37; color: #0f172a;
+    font-weight: 600;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-gold:hover {
+    background-color: #bfa032;
+    box-shadow: 0 4px 16px rgba(212,175,55,0.3);
+}
+
+/* ══ Inputs ════════════════════════════════════════ */
+input, select, textarea {
+    background-color: #ffffff;
+    border: 1px solid #64748b;
+    color: #0f172a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #0f172a;
+    box-shadow: 0 0 0 1px #0f172a;
+}
+/* Invalid fields: set by aria-invalid, never by inline style (strict CSP). */
+[aria-invalid="true"],
+[aria-invalid="true"]:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 1px #dc2626;
+}
+/* Formspree honeypot: never shown, never focusable. */
+.fo-hp { display: none !important; }
+
+/* ══ Custom select arrow ════════════════════════════ */
+.select-wrapper { position: relative; }
+.select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 16px; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #475569;
+}
+
+/* ══ Mobile menu ════════════════════════════════════ */
+/* Closed drawer: off-screen AND hidden (visibility flips after the slide),
+   so it leaves no invisible tab stops (WCAG 2.4.3 / 2.4.7). */
+#mobile-menu {
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0.3s;
+}
+#mobile-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), visibility 0s linear 0s;
+}
+#mobile-backdrop {
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+#mobile-backdrop.open { opacity: 1; pointer-events: auto; }
+
+/* ══ Card hover ═════════════════════════════════════
+   Transform/opacity only. The lift is a composited
+   translate3d; the drop-shadow lives on an ::after layer
+   that fades via opacity (never animates box-shadow). */
+.card-hover {
+    position: relative;
+    transition: transform 0.35s var(--drag), border-color 0.35s var(--drag);
+    will-change: transform;
+}
+.card-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 14px 34px rgba(15,23,42,0.12);
+    opacity: 0;
+    transition: opacity 0.35s var(--drag);
+    pointer-events: none;
+    z-index: -1;
+}
+.card-hover:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(212,175,55,0.3);
+}
+.card-hover:hover::after { opacity: 1; }
+
+/* ══ Process connector line (desktop only) ══════════ */
+@media (min-width: 768px) {
+    .process-grid::before {
+        content: '';
+        position: absolute;
+        top: 25px;
+        left: 12.5%; right: 12.5%;
+        height: 1px;
+        background: linear-gradient(90deg, #0f172a 0%, #d4af37 50%, #0f172a 100%);
+        opacity: 0.35;
+        z-index: 0;
+    }
+}
+.process-grid { position: relative; }
+.process-step { position: relative; z-index: 1; }
+.process-step-inner { transition: transform 0.2s ease; }
+.process-step:hover .process-step-inner { transform: translateY(-3px); }
+
+/* ═══════════════════════════════════════════════════
+   KINETIC SYSTEM — tokens, easing language, keyframes
+   ───────────────────────────────────────────────────
+   Three curves describe every motion in the page:
+     --drag   heavy decelerate / mass settle (entrances)
+     --spring tension + overshoot (pops, icon lift)
+     --draw   symmetric ease (line & bar draws)
+   Entrances are a blur-to-focus rise: content lifts while
+   resolving from soft-focus to sharp, on a slow expo-out
+   curve. Travel, blur and cascade are driven by custom
+   properties so one keyframe serves many elements. */
+:root {
+    --drag:   cubic-bezier(0.16, 1, 0.3, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --draw:   cubic-bezier(0.65, 0, 0.35, 1);
+    --rise:   28px;     /* default entrance travel */
+    --focus:  8px;      /* entrance blur, sharpens to 0 */
+    --stagger: 90ms;    /* base cascade step       */
+}
+
+/* Single parametric entrance — blur-to-focus rise.
+   Distance via --rise, soft-focus via --focus. */
+@keyframes rise {
+    from { opacity: 0; transform: translate3d(0, var(--rise), 0); filter: blur(var(--focus)); }
+    to   { opacity: 1; transform: translate3d(0, 0, 0);          filter: blur(0); }
+}
+@keyframes lineUp {
+    from { transform: translate3d(0, 110%, 0); }
+    to   { transform: translate3d(0, 0, 0); }
+}
+@keyframes drawX {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+@keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.09); }
+}
+@keyframes halo {
+    0%, 100% { opacity: 0;   transform: scale(1); }
+    50%      { opacity: 0.7; transform: scale(1.35); }
+}
+
+/* ══ Hero entrance — blur-to-focus rise, GPU-promoted ═ */
+.hero-badge,
+.hero-sub,
+.hero-stats,
+.hero-actions,
+.hero-deco-card {
+    will-change: transform, opacity, filter;
+    animation: rise 0.95s var(--drag) both;
+}
+.hero-badge     { animation-delay: 0.10s; }
+.hero-sub       { animation-delay: 0.42s; }
+.hero-stats     { --rise: 18px; animation-delay: 0.57s; }
+.hero-actions   { animation-delay: 0.72s; }
+.hero-deco-card { --rise: 30px; animation-delay: 0.90s; }
+
+/* ══ Scroll-triggered reveal — blur-to-focus rise ═══
+   Content lifts and resolves from soft-focus to sharp on
+   a slow expo-out curve. The stagger index is assigned
+   per-grid in JS (--reveal-index) so each grid arrives in
+   choreographed sequence. will-change is released the
+   moment the element settles. */
+/* Hidden only once JS has run (html.js): with JS off, failing or
+   CSP-blocked, every section and the contact form stay visible. */
+.js .reveal {
+    opacity: 0;
+    transform: translate3d(0, var(--rise), 0);
+    filter: blur(var(--focus));
+    transition:
+        opacity   1s var(--drag),
+        transform 1s var(--drag),
+        filter    1s var(--drag);
+    transition-delay: calc(var(--reveal-index, 0) * var(--stagger));
+    will-change: transform, opacity, filter;
+}
+.js .reveal.visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+    will-change: auto;
+}
+
+/* Stat values — tabular-nums prevents layout shift during count-up */
+.stat-value { font-variant-numeric: tabular-nums; }
+
+/* ══ Submit button spinner ══════════════════════════ */
+@keyframes spin { to { transform: rotate(360deg); } }
+.btn-spinner {
+    display: inline-block;
+    width: 13px; height: 13px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* ═══════════════════════════════════════════════════
+   NEW ADDITIONS
+═══════════════════════════════════════════════════ */
+
+/* ── Section eyebrow label ──────────────────────────
+   Consistent label style used across all sections. */
+.section-eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a6d1c;
+    display: block;
+}
+.dark-ctx .section-eyebrow { color: #d4af37; }
+
+/* ── Gold accent bar ─────────────────────────────── */
+.gold-bar {
+    display: block;
+    width: 2.5rem;
+    height: 2px;
+    background: #d4af37;
+}
+
+/* ── Methodology icons ───────────────────────────── */
+.method-icon {
+    width: 38px; height: 38px;
+    color: #d4af37;
+    margin-bottom: 1.25rem;
+    display: block;
+}
+
+/* ── Hero report card ────────────────────────────── */
+.report-bar-fill {
+    transform-origin: left;
+    transform: scaleX(0);
+    will-change: transform;
+    animation: drawX 1.4s var(--drag) 1.6s both;
+}
+
+/* ── Dark statement interstitial ─────────────────── */
+.interstitial {
+    background-color: #080f1d;
+    background-image:
+        radial-gradient(circle at 80% 50%, rgba(212,175,55,0.06) 0%, transparent 55%);
+    border-top: 1px solid rgba(212,175,55,0.12);
+    border-bottom: 1px solid rgba(212,175,55,0.12);
+}
+
+/* ── Trust strip ─────────────────────────────────── */
+.trust-strip {
+    background: #0f172a;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ── Contact two-column layout ───────────────────── */
+.contact-wrapper {
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: 0 8px 40px rgba(15,23,42,0.12);
+}
+@media (min-width: 1024px) {
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+    }
+}
+.contact-sidebar {
+    background: #0f172a;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+.contact-form-panel {
+    background: #ffffff;
+    padding: 3rem 2.5rem;
+    border-left: 1px solid rgba(255,255,255,0.08);
+}
+@media (max-width: 1023px) {
+    .contact-sidebar   { padding: 2rem 1.5rem; }
+    .contact-form-panel { padding: 2rem 1.5rem; border-left: none; border-top: 1px solid #e2e8f0; }
+}
+
+/* ── Sticky CTA ──────────────────────────────────── */
+#sticky-cta {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.3s var(--drag), transform 0.3s var(--drag), visibility 0s linear 0.3s;
+    will-change: opacity, transform;
+}
+#sticky-cta.visible {
+    visibility: visible;
+    transition: opacity 0.3s var(--drag), transform 0.3s var(--drag), visibility 0s linear 0s;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════
+   ANIMATION POLISH
+   Entrance choreography and hover states. The easing
+   language is the three tokens declared above:
+     var(--drag)   → entrance settle / mass drag
+     var(--spring) → tension + overshoot
+     var(--draw)   → symmetric line & bar draws
+═══════════════════════════════════════════════════ */
+
+/* ── Scroll progress (top of page) ───────────────────
+   Driven by transform: scaleX (composited) rather than
+   width, so per-frame scroll updates never trigger
+   layout. JS sets scaleX(0→1); origin pins it left. */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    background: linear-gradient(90deg,
+        rgba(212,175,55,0.55) 0%,
+        #d4af37 50%,
+        rgba(212,175,55,0.55) 100%);
+    z-index: 51;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    will-change: transform;
+    transition: transform 0.08s linear;
+}
+
+/* ── Gold accent bars draw in on reveal ──────────── */
+.gold-bar {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s var(--draw) 0.25s;
+}
+.js .reveal.visible .gold-bar,
+html:not(.js) .gold-bar {
+    transform: scaleX(1);
+}
+
+/* Eyebrow rides its parent .reveal — no letter-spacing
+   transition (that would reflow text every frame). */
+
+/* ── Hero H1 cinematic line-by-line reveal ───────── */
+.hero-h1 { animation: none !important; opacity: 1 !important; }
+.hero-h1 .line-wrap {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em; /* prevents descender clipping */
+}
+.hero-h1 .line {
+    display: block;
+    transform: translate3d(0, 110%, 0);
+    will-change: transform;
+    animation: lineUp 1.05s var(--drag) both;
+}
+.hero-h1 .line-wrap:nth-child(1) .line { animation-delay: 0.35s; }
+.hero-h1 .line-wrap:nth-child(2) .line { animation-delay: 0.48s; }
+.hero-h1 .line-wrap:nth-child(3) .line { animation-delay: 0.62s; }
+
+/* ── Methodology card: top accent + icon lift ────── */
+/* Top gold accent bar — drawn with scaleX. Its gradient
+   fades to transparent at both ends, so it needs no
+   overflow clipping (which let us drop overflow:hidden
+   and keep the lift shadow on an un-clipped ::after). */
+.card-hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg,
+        rgba(212,175,55,0) 0%,
+        #d4af37 50%,
+        rgba(212,175,55,0) 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s var(--draw);
+    pointer-events: none;
+}
+.card-hover:hover::before {
+    transform: scaleX(1);
+}
+.card-hover .method-icon {
+    transition: transform 0.5s var(--spring);
+    will-change: transform;
+}
+.card-hover:hover .method-icon {
+    transform: translate3d(0, -4px, 0) scale(1.06);
+}
+
+/* ── Process connector animated drawing ──────────── */
+@media (min-width: 768px) {
+    .process-grid::before {
+        transform: scaleX(0);
+        transform-origin: left;
+        will-change: transform;
+        transition: transform 1.4s var(--draw) 0.15s;
+    }
+    .process-grid.in-view::before {
+        transform: scaleX(1);
+    }
+}
+
+/* ── Process step 4 (gold) breathing halo ──────────
+   A ring on ::after that scales + fades. Pure
+   transform/opacity, so the loop never repaints. */
+.process-grid .process-step:nth-child(4) .process-step-inner > div:first-child {
+    position: relative;
+}
+.process-grid .process-step:nth-child(4) .process-step-inner > div:first-child::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid rgba(212, 175, 55, 0.5);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: halo 4.5s ease-in-out 2.5s 1;   /* one pass: ends inside the 5 s limit of WCAG 2.2.2 */
+    pointer-events: none;
+}
+
+/* ── Hero report card: cascading line items ───────
+   Reuses the shared `rise` keyframe with a short travel. */
+.report-rows > div {
+    --rise: 7px;
+    opacity: 0;
+    transform: translate3d(0, var(--rise), 0);
+    animation: rise 0.55s var(--drag) both;
+}
+.report-rows > div:nth-child(1) { animation-delay: 1.30s; }
+.report-rows > div:nth-child(2) { animation-delay: 1.45s; }
+.report-rows > div:nth-child(3) { animation-delay: 1.60s; }
+.report-rows > div:nth-child(4) { animation-delay: 1.75s; }
+.report-rows > div:nth-child(5) { animation-delay: 1.90s; }
+
+/* ── Counter completion pulse ────────────────────── */
+.stat-value.counter-complete {
+    animation: pop 0.55s var(--spring);
+}
+
+/* ── Gold button: light sheen sweep on hover ─────── */
+.btn-gold {
+    position: relative;
+    overflow: hidden;
+}
+.btn-gold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 70%
+    );
+    transform: translate3d(-110%, 0, 0);
+    transition: transform 0.85s var(--drag);
+    pointer-events: none;
+}
+.btn-gold:hover::after {
+    transform: translate3d(110%, 0, 0);
+}
+
+/* ══ Screen-reader-only text that a strict build can't inline-style ══ */
+.counter-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ══ No-JS backup: reveal content even if the class rule above is bypassed ══ */
+@media (scripting: none) {
+    .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .gold-bar { transform: scaleX(1) !important; }
+}
+
+/* ══ Reduced motion (WCAG 2.2.2 / 2.3.3) ═════════════
+   Every entrance resolves at once, nothing loops, and
+   in-page jumps don't animate. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+    .js .reveal { opacity: 1; transform: none; filter: none; }
+    .gold-bar, .process-grid::before { transform: scaleX(1) !important; }
+    .report-bar-fill { transform: scaleX(1); }
+}
