@@ -1,0 +1,5 @@
+/*
+  Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+
+/
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-x'; frame-ancestors 'none'

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en-US" class="motion-safe:scroll-smooth">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--build:head-->
+
+    <title>Frictionless Operations | Enterprise Freight Audit &amp; Recovery</title>
+    <meta name="description" content="Frictionless Operations executes comprehensive, non-invasive freight audit and recovery on a pure contingency basis. Recover capital lost to complex carrier billing variances at zero upfront cost.">
+    <link rel="canonical" href="https://frictionlessoperations.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Frictionless Operations">
+    <meta property="og:url" content="https://frictionlessoperations.com/">
+    <meta property="og:title" content="Frictionless Operations | Enterprise Freight Audit &amp; Recovery">
+    <meta property="og:description" content="Most enterprise freight bills contain systematic billing errors your AP software is not designed to catch. Our freight audit and recovery service recovers those overcharges at zero upfront cost.">
+    <meta property="og:image" content="https://frictionlessoperations.com/og-image-v2.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Frictionless Operations: Algorithmic Auditing. Relentless Recovery.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Frictionless Operations | Enterprise Freight Audit &amp; Recovery">
+    <meta name="twitter:description" content="Most enterprise freight bills contain systematic billing errors your AP software is not designed to catch. Our freight audit and recovery service recovers those overcharges at zero upfront cost.">
+    <meta name="twitter:image" content="https://frictionlessoperations.com/og-image-v2.jpg">
+    <meta name="twitter:image:alt" content="Frictionless Operations: Algorithmic Auditing. Relentless Recovery.">
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- Structured data: only facts the site already states (no street address, no sameAs). -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://frictionlessoperations.com/#organization",
+          "name": "Frictionless Operations LLC",
+          "url": "https://frictionlessoperations.com/",
+          "logo": "https://frictionlessoperations.com/assets/logo-512.png",
+          "email": "audit@frictionlessoperations.com",
+          "address": { "@type": "PostalAddress", "addressCountry": "US" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://frictionlessoperations.com/#website",
+          "url": "https://frictionlessoperations.com/",
+          "name": "Frictionless Operations",
+          "inLanguage": "en-US",
+          "publisher": { "@id": "https://frictionlessoperations.com/#organization" }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://frictionlessoperations.com/#service",
+          "name": "Freight audit and recovery",
+          "description": "Post-payment freight audit and recovery of carrier billing variances on a pure contingency basis.",
+          "serviceType": ["Freight Audit", "Transportation Payment Audit", "Carrier Contract Analysis", "Capital Recovery"],
+          "areaServed": { "@type": "Country", "name": "US" },
+          "provider": { "@id": "https://frictionlessoperations.com/#organization" }
+        }
+      ]
+    }
+    </script>
+
+    <!--build:css-->
+    <!--build:js-->
+</head>
+
+<body class="flex flex-col min-h-screen relative selection:bg-brand-navy selection:text-white">
+
+<!-- Skip-to-content link (keyboard accessibility) -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MOBILE NAVIGATION DRAWER
+═══════════════════════════════════════════════════════ -->
+<div id="mobile-backdrop" inert class="fixed inset-0 z-40 bg-brand-navy/75 backdrop-blur-sm md:hidden"></div>
+
+<div id="mobile-menu" inert
+     role="dialog" aria-modal="true" aria-label="Navigation menu"
+     class="dark-ctx fixed top-0 right-0 z-50 h-full w-72 bg-brand-navy shadow-2xl flex flex-col md:hidden">
+    <div class="flex justify-between items-center px-6 py-5 border-b border-white/10">
+        <span class="font-serif font-bold text-white text-lg tracking-wide uppercase">
+            Frictionless <span class="font-light text-slate-400">Ops</span>
+        </span>
+        <button id="mobile-close-btn" type="button" aria-label="Close menu"
+                class="text-slate-400 hover:text-white transition-colors p-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+    <nav class="flex-grow flex flex-col p-6 space-y-1" aria-label="Mobile navigation">
+        <a href="#methodology" class="py-3 px-4 text-slate-300 hover:text-brand-gold hover:bg-white/5 rounded-sm transition-colors text-sm font-medium uppercase tracking-wider">Methodology</a>
+        <a href="#process"     class="py-3 px-4 text-slate-300 hover:text-brand-gold hover:bg-white/5 rounded-sm transition-colors text-sm font-medium uppercase tracking-wider">Our Process</a>
+        <a href="#contact"     class="py-3 px-4 text-slate-300 hover:text-brand-gold hover:bg-white/5 rounded-sm transition-colors text-sm font-medium uppercase tracking-wider">Contact</a>
+        <div class="pt-4 mt-4 border-t border-white/10">
+            <a href="mailto:audit@frictionlessoperations.com"
+               class="block text-xs text-slate-400 hover:text-white transition-colors px-4 py-2 truncate">
+                audit@frictionlessoperations.com
+            </a>
+        </div>
+    </nav>
+    <div class="p-6 border-t border-white/10">
+        <a href="#contact"
+           class="btn-gold block w-full py-3.5 uppercase tracking-widest text-sm text-center rounded-sm">
+            Request Audit
+        </a>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     FIXED NAVIGATION
+═══════════════════════════════════════════════════════ -->
+<header id="site-header">
+<nav id="main-nav" aria-label="Primary" class="fixed w-full z-50 border-b">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="#" class="nav-logo font-serif font-bold text-xl tracking-wide uppercase">
+            Frictionless <span class="nav-logo-sub">Operations</span>
+        </a>
+
+        <!-- Desktop links — added Contact anchor -->
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
+            <a href="#methodology" class="nav-link">Methodology</a>
+            <a href="#process"     class="nav-link">Our Process</a>
+            <a href="#contact"     class="nav-link">Contact</a>
+            <a href="mailto:audit@frictionlessoperations.com" class="nav-email">
+                audit@frictionlessoperations.com
+            </a>
+            <a href="#contact" class="nav-cta">Request Audit</a>
+        </div>
+
+        <!-- Mobile hamburger -->
+        <button id="nav-hamburger" type="button"
+                aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"
+                class="md:hidden p-2 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+</header>
+
+<main id="main" tabindex="-1" class="flex-grow">
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════ -->
+<section id="hero" aria-labelledby="hero-title" class="dark-ctx hero-section hero-grid hero-grain text-white pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row lg:items-center gap-12 xl:gap-16">
+
+            <!-- Left: text content -->
+            <div class="flex-1 lg:max-w-[600px]">
+
+                <div class="hero-badge inline-flex items-center border border-brand-gold/30 rounded-full px-4 py-1.5 mb-8 text-sm font-medium text-brand-gold">
+                    Transportation Payment &amp; Audit Advisory
+                </div>
+
+                <h1 id="hero-title" class="hero-h1 font-serif text-5xl md:text-6xl lg:text-7xl mb-6 leading-[1.05]">
+                    <span class="line-wrap"><span class="line">Algorithmic</span></span>
+                    <span class="line-wrap"><span class="line">Auditing.</span></span>
+                    <span class="line-wrap mt-1"><span class="line text-brand-gold italic font-normal">Relentless Recovery.</span></span>
+                </h1>
+
+                <p class="hero-sub text-lg md:text-xl mb-12 max-w-xl leading-relaxed text-slate-300 font-light">
+                    Most enterprise freight bills contain systematic billing errors your AP software
+                    is not designed to catch. Our capital recovery service recovers those overcharges
+                    at zero upfront cost and zero disruption to your operations.
+                </p>
+
+                <div class="hero-stats grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-6 border-y border-white/10 py-6 mb-12">
+                    <div>
+                        <span class="stat-value text-brand-gold font-bold text-xl block"
+                              data-target="0" data-prefix="$">$0</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1 block">Upfront Cost</span>
+                    </div>
+                    <div class="sm:border-l sm:border-white/10 sm:pl-6">
+                        <span class="stat-value text-brand-gold font-bold text-xl block"
+                              data-target="30" data-suffix="%" aria-hidden="true">30%</span>
+                        <span class="counter-sr">30%</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1 block">Contingency Fee</span>
+                    </div>
+                    <div class="sm:border-l sm:border-white/10 sm:pl-6">
+                        <span class="text-brand-gold font-bold text-xl block">18 Months</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1 block">Max. Lookback</span>
+                    </div>
+                    <div class="sm:border-l sm:border-white/10 sm:pl-6">
+                        <span class="stat-value text-brand-gold font-bold text-xl block"
+                              data-target="5" data-prefix="$" data-suffix="M+" aria-hidden="true">$5M+</span>
+                        <span class="counter-sr">$5M+</span>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 mt-1 block">Min. Qualifying Spend</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions flex flex-col sm:flex-row gap-4">
+                    <a href="#contact"
+                       class="btn-gold px-8 py-4 uppercase tracking-widest text-sm text-center rounded-sm">
+                        Request Confidential Audit Review
+                    </a>
+                    <a href="#process"
+                       class="px-8 py-4 border border-white/20 hover:border-white/50 text-white uppercase
+                              tracking-widest text-sm text-center rounded-sm transition-colors">
+                        Our Process
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right: Sample Audit Report Card -->
+            <div class="hidden lg:flex flex-1 justify-center lg:justify-end items-center pointer-events-none"
+                 aria-hidden="true">
+                <div class="hero-deco-card w-full max-w-[360px] border border-white/10 rounded-sm
+                            bg-white/[0.03] backdrop-blur-sm overflow-hidden text-xs">
+                    <!-- Card header -->
+                    <div class="flex justify-between items-center px-5 py-4 border-b border-white/8 bg-white/[0.03]">
+                        <div>
+                            <div class="text-[10px] text-slate-500 uppercase tracking-widest mb-0.5">Audit Extract</div>
+                            <div class="text-xs text-slate-300 font-medium tracking-wide">National LTL Freight Co.</div>
+                        </div>
+                        <span class="text-[9px] uppercase tracking-widest bg-brand-gold/15 text-brand-gold
+                                     px-2.5 py-1 rounded-full border border-brand-gold/25">
+                            Sample
+                        </span>
+                    </div>
+
+                    <!-- Invoice reference -->
+                    <div class="px-5 pt-4 pb-3">
+                        <div class="text-[10px] text-slate-600 uppercase tracking-widest font-mono">
+                            Invoice #NLF-24-8840-Q3
+                        </div>
+                    </div>
+
+                    <!-- Line items -->
+                    <div class="px-5 pb-4 space-y-2.5">
+                        <!-- Column headers -->
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-x-5 pb-2 border-b border-white/6">
+                            <span class="text-[9px] text-slate-600 uppercase tracking-widest">Line Item</span>
+                            <span class="text-[9px] text-slate-600 uppercase tracking-widest text-right">Billed</span>
+                            <span class="text-[9px] text-slate-600 uppercase tracking-widest text-right">Variance</span>
+                        </div>
+                        <!-- Fuel Surcharge -->
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-x-5 items-start">
+                            <div>
+                                <div class="text-slate-300">Fuel Surcharge</div>
+                                <div class="text-[9px] text-slate-600 mt-0.5">Schedule 2024-Q3</div>
+                            </div>
+                            <span class="text-slate-400 font-mono tabular-nums text-right">$4,280</span>
+                            <span class="text-brand-gold font-mono font-semibold tabular-nums text-right">+$570</span>
+                        </div>
+                        <!-- Terminal Handling (duplicate) -->
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-x-5 items-start">
+                            <div>
+                                <div class="text-slate-300">Terminal Handling</div>
+                                <div class="text-[9px] text-red-400/80 mt-0.5">✕ Duplicate charge</div>
+                            </div>
+                            <span class="text-slate-400 font-mono tabular-nums text-right">$890</span>
+                            <span class="text-brand-gold font-mono font-semibold tabular-nums text-right">+$890</span>
+                        </div>
+                        <!-- Dimensional Weight -->
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-x-5 items-start">
+                            <div>
+                                <div class="text-slate-300">Dim Weight Override</div>
+                                <div class="text-[9px] text-slate-600 mt-0.5">Contract rate mismatch</div>
+                            </div>
+                            <span class="text-slate-400 font-mono tabular-nums text-right">$2,190</span>
+                            <span class="text-brand-gold font-mono font-semibold tabular-nums text-right">+$350</span>
+                        </div>
+                        <!-- Base freight — clean (dimmed) -->
+                        <div class="grid grid-cols-[1fr_auto_auto] gap-x-5 items-center opacity-25">
+                            <span class="text-slate-400 line-through">Base Freight</span>
+                            <span class="text-slate-500 font-mono tabular-nums line-through text-right">$18,450</span>
+                            <span class="text-slate-600 text-right">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Recovery total + bar -->
+                    <div class="mx-5 mb-5 pt-4 border-t border-brand-gold/20">
+                        <div class="flex justify-between items-baseline mb-3">
+                            <div>
+                                <div class="text-[9px] text-slate-500 uppercase tracking-widest">Invoice Recovery</div>
+                                <div class="text-[9px] text-slate-600 mt-0.5">3 variances isolated</div>
+                            </div>
+                            <span class="text-brand-gold font-bold text-lg tabular-nums font-sans">$1,810</span>
+                        </div>
+                        <!-- Animated progress bar -->
+                        <div class="h-[3px] rounded-full bg-white/5 overflow-hidden">
+                            <div class="report-bar-fill h-full rounded-full
+                                        bg-gradient-to-r from-brand-gold/60 to-brand-gold w-[78%]"></div>
+                        </div>
+                        <div class="flex justify-between mt-1.5">
+                            <span class="text-[9px] text-slate-600">Contracted basis</span>
+                            <span class="text-[9px] text-brand-gold/60">78% of lines flagged</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     METHODOLOGY
+═══════════════════════════════════════════════════════ -->
+<section id="methodology" class="py-24 bg-brand-light">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end border-b border-slate-200 pb-8 mb-16">
+            <div class="max-w-2xl reveal">
+                <span class="section-eyebrow mb-4">Structural Inefficiencies</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-brand-navy leading-tight">
+                    Carrier contracts are inherently complex,<br class="hidden md:block">
+                    resulting in systemic capital leakage.
+                </h2>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- Card 1: Contractual Drift -->
+            <div class="card-hover reveal reveal-d1 bg-white p-10 shadow-sm border border-slate-100 rounded-sm">
+                <svg class="method-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor"
+                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="5" y="4" width="19" height="24" rx="1.5"/>
+                    <line x1="9" y1="10" x2="20" y2="10"/>
+                    <line x1="9" y1="14" x2="20" y2="14"/>
+                    <line x1="9" y1="18" x2="16" y2="18"/>
+                    <path d="M24 16 L32 10"/>
+                    <path d="M24 16 L32 22"/>
+                    <path d="M29 10 L32 10 L32 22 L29 22"/>
+                </svg>
+                <div class="text-brand-goldText font-serif text-3xl mb-3 leading-none select-none">01.</div>
+                <h3 class="text-xl mb-4 text-brand-navy font-semibold">Contractual Drift</h3>
+                <p class="text-brand-gray leading-relaxed text-sm">
+                    Negotiated base rates serve as a theoretical baseline. Complex carrier matrices
+                    frequently diverge from executed contracts, applying uncontracted lanes, expired tariffs,
+                    or failing to honor established volume tiers.
+                </p>
+            </div>
+
+            <!-- Card 2: Accessorial Leakage -->
+            <div class="card-hover reveal reveal-d2 bg-white p-10 shadow-sm border border-slate-100 rounded-sm">
+                <svg class="method-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor"
+                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8 L32 8 L23 19 L23 28 L15 28 L15 19 Z"/>
+                    <circle cx="19" cy="33" r="1.5" fill="currentColor" stroke="none"/>
+                    <circle cx="16" cy="37" r="1" fill="currentColor" stroke="none" opacity="0.45"/>
+                    <circle cx="22" cy="36.5" r="0.8" fill="currentColor" stroke="none" opacity="0.3"/>
+                </svg>
+                <div class="text-brand-goldText font-serif text-3xl mb-3 leading-none select-none">02.</div>
+                <h3 class="text-xl mb-4 text-brand-navy font-semibold">Accessorial Leakage</h3>
+                <p class="text-brand-gray leading-relaxed text-sm">
+                    The accessorial schedule is the leading source of billing variance. Fuel schedule
+                    mismatches and duplicate terminal handling charges routinely fall outside standard
+                    AP review thresholds.
+                </p>
+            </div>
+
+            <!-- Card 3: The AP Dilemma -->
+            <div class="card-hover reveal reveal-d3 bg-white p-10 shadow-sm border border-slate-100 rounded-sm">
+                <svg class="method-icon" viewBox="0 0 38 38" fill="none" stroke="currentColor"
+                     stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="19" y1="6" x2="19" y2="30"/>
+                    <line x1="12" y1="30" x2="26" y2="30"/>
+                    <!-- Left pan -->
+                    <line x1="19" y1="10" x2="7" y2="17"/>
+                    <path d="M4 17 C4 20.5 6 22.5 7 22.5 S10 20.5 10 17 Z"/>
+                    <!-- Right pan -->
+                    <line x1="19" y1="10" x2="31" y2="13"/>
+                    <path d="M28 13 C28 16.5 30 18.5 31 18.5 S34 16.5 34 13 Z"/>
+                </svg>
+                <div class="text-brand-goldText font-serif text-3xl mb-3 leading-none select-none">03.</div>
+                <h3 class="text-xl mb-4 text-brand-navy font-semibold">The AP Dilemma</h3>
+                <p class="text-brand-gray leading-relaxed text-sm">
+                    Standard internal workflows prioritize operational speed over forensic accuracy.
+                    Without bandwidth for line-item historical reconciliation against multi-tiered tariffs,
+                    finance teams automate capital leakage.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     DARK STATEMENT INTERSTITIAL
+═══════════════════════════════════════════════════════ -->
+<section class="dark-ctx interstitial py-20 lg:py-28" aria-labelledby="core-problem">
+    <div class="container mx-auto px-6">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid lg:grid-cols-[180px_1fr] gap-12 lg:gap-20 items-start reveal">
+
+                <!-- Left: gold accent + label + summary bullets -->
+                <div class="pt-1">
+                    <span class="gold-bar mb-5"></span>
+                    <h2 id="core-problem" class="section-eyebrow">The Core Problem</h2>
+                    <div class="mt-8 hidden lg:block space-y-3">
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold/60 flex-shrink-0"></span>
+                            Tariff complexity
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold/60 flex-shrink-0"></span>
+                            Accessorial proliferation
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold/60 flex-shrink-0"></span>
+                            Invoice volume pressure
+                        </div>
+                        <div class="flex items-center gap-2.5 text-xs text-slate-400">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-gold/60 flex-shrink-0"></span>
+                            Finite lookback window
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: editorial pull-quote + supporting prose + CTA -->
+                <div>
+                    <blockquote class="font-serif text-2xl md:text-3xl lg:text-[2.1rem] text-white leading-[1.25] mb-8">
+                        "The variance is already in your data.
+                        <span class="text-slate-400 italic"> The only question
+                        is whether you recover it."</span>
+                    </blockquote>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-2xl mb-8">
+                        Standard AP workflows are engineered for throughput, not rigor. The structural
+                        complexity of carrier billing — stacked tariff schedules, rolling accessorial tables,
+                        multi-origin rate matrices — routinely exceeds standard approval tolerances, leaving
+                        systematic overcharges invisible until a purpose-built audit isolates them.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                        <a href="#contact"
+                           class="btn-gold px-6 py-3 uppercase tracking-widest text-xs rounded-sm inline-block">
+                            Request Audit Review
+                        </a>
+                        <span class="text-slate-400 text-xs">Zero upfront cost &nbsp;·&nbsp; Pure contingency model</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     OUR PROCESS
+═══════════════════════════════════════════════════════ -->
+<section id="process" class="py-24 bg-white border-t border-slate-100">
+    <div class="container mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-20 reveal">
+            <span class="section-eyebrow mb-4">Engagement Workflow</span>
+            <h2 class="font-serif text-3xl md:text-4xl text-brand-navy">
+                A non-invasive, four-stage process.
+            </h2>
+        </div>
+
+        <div class="process-grid grid md:grid-cols-4 gap-8 max-w-5xl mx-auto">
+
+            <div class="process-step reveal reveal-d1 text-center">
+                <div class="process-step-inner">
+                    <div class="w-[52px] h-[52px] rounded-full border-2 border-brand-navy bg-brand-navy text-brand-gold
+                                font-serif text-xl font-bold flex items-center justify-center mx-auto mb-6">1</div>
+                    <h3 class="text-brand-navy font-semibold mb-3 text-base">Execute Agreements</h3>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        We begin with a Mutual NDA and Letter of Authorization. Your carrier data is fully
+                        protected before any information changes hands.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step reveal reveal-d2 text-center">
+                <div class="process-step-inner">
+                    <div class="w-[52px] h-[52px] rounded-full border-2 border-brand-navy bg-brand-navy text-brand-gold
+                                font-serif text-xl font-bold flex items-center justify-center mx-auto mb-6">2</div>
+                    <h3 class="text-brand-navy font-semibold mb-3 text-base">Access Billing Data</h3>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        Your team provides historical invoice archives. No new software installations.
+                        No changes to your daily logistics or finance workflows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="process-step reveal reveal-d3 text-center">
+                <div class="process-step-inner">
+                    <div class="w-[52px] h-[52px] rounded-full border-2 border-brand-navy bg-brand-navy text-brand-gold
+                                font-serif text-xl font-bold flex items-center justify-center mx-auto mb-6">3</div>
+                    <h3 class="text-brand-navy font-semibold mb-3 text-base">Reconciliation</h3>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        Our algorithms cross-reference every invoice line against your executed carrier
+                        contracts, isolating billing variances and overcharges.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="process-step reveal reveal-d4 text-center">
+                <div class="process-step-inner">
+                    <div class="w-[52px] h-[52px] rounded-full border-2 border-brand-gold bg-brand-gold text-brand-navy
+                                font-serif text-xl font-bold flex items-center justify-center mx-auto mb-6">4</div>
+                    <h3 class="text-brand-navy font-semibold mb-3 text-base">Dispute &amp; Recovery</h3>
+                    <p class="text-brand-gray text-sm leading-relaxed">
+                        We file formal disputes with your carriers, track the recovery lifecycle, and deliver
+                        detailed reporting. You receive capital. We earn our contingency fee.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     TRUST STRIP
+═══════════════════════════════════════════════════════ -->
+<section class="dark-ctx trust-strip py-16" aria-labelledby="trust-title">
+    <div class="container mx-auto px-6">
+        <h2 id="trust-title" class="sr-only">Engagement terms</h2>
+        <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto reveal">
+
+            <div>
+                <span class="gold-bar mb-4"></span>
+                <h3 class="text-white font-serif text-lg mb-2">No Commitment Required</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Submitting an inquiry triggers zero obligation. We execute a Mutual NDA
+                    before any data review begins — there is nothing at risk in starting the conversation.
+                </p>
+            </div>
+
+            <div class="md:border-x md:border-white/8 md:px-8">
+                <span class="gold-bar mb-4"></span>
+                <h3 class="text-white font-serif text-lg mb-2">Zero Operational Disruption</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    We work exclusively from historical invoice archives you already possess.
+                    No new systems, no software integrations, no changes to your live operations.
+                </p>
+            </div>
+
+            <div>
+                <span class="gold-bar mb-4"></span>
+                <h3 class="text-white font-serif text-lg mb-2">Results-Only Compensation</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Our 30% fee applies only to capital we actually recover. If the audit yields
+                    nothing, you pay nothing. Our interests are structurally aligned with yours.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     CONTACT / INTAKE FORM
+═══════════════════════════════════════════════════════ -->
+<section id="contact" class="py-24 bg-brand-light flex-grow">
+    <div class="container mx-auto px-6">
+
+        <div class="text-center mb-12 reveal">
+            <span class="section-eyebrow mb-4">Confidential Intake</span>
+            <h2 class="font-serif text-3xl text-brand-navy mb-4">Request a Confidential Audit Review</h2>
+            <p class="text-brand-gray max-w-md mx-auto text-sm">
+                Submit your information below. We provide a secure Mutual NDA prior to
+                discussing any specific carrier data.
+            </p>
+        </div>
+
+        <!-- Success Panel -->
+        <div id="fs-success" role="status"
+             class="hidden max-w-2xl mx-auto bg-white p-10 rounded-sm border-l-4 border-green-600 shadow-sm text-center mb-10">
+            <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 id="fs-success-title" tabindex="-1" class="text-brand-navy font-serif text-2xl mb-2">Request Received</h3>
+            <p class="text-brand-gray">
+                Your inquiry has been securely logged. The Managing Director will contact you
+                shortly to arrange a Mutual NDA.
+            </p>
+        </div>
+
+        <!-- Error Panel -->
+        <div id="fs-error" role="alert"
+             class="hidden max-w-2xl mx-auto bg-red-50 p-4 border border-red-200 text-red-700 text-sm mb-6 rounded-sm">
+            Something went wrong. Please verify your information and try again, or
+            <a href="mailto:audit@frictionlessoperations.com" class="underline font-medium">email us directly</a>.
+        </div>
+
+        <!-- Two-column contact grid -->
+        <div id="contact-grid-wrapper" class="max-w-[960px] mx-auto reveal">
+            <div class="contact-wrapper">
+                <div class="contact-grid">
+
+                    <!-- Dark sidebar -->
+                    <aside class="dark-ctx contact-sidebar" aria-label="Why request an audit">
+                        <div>
+                            <span class="gold-bar mb-5"></span>
+                            <h3 class="font-serif text-xl text-white mb-4 leading-snug">
+                                Why Qualified<br>Companies Act Now
+                            </h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                                Carrier overcharges compound with each billing cycle. The lookback window
+                                is finite. Recoverable capital does not wait indefinitely.
+                            </p>
+
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-sm bg-brand-gold/15 border border-brand-gold/30
+                                                flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-3 h-3 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-white text-sm font-medium">No upfront cost, ever</div>
+                                        <div class="text-slate-400 text-xs mt-0.5">Pure contingency model</div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-sm bg-brand-gold/15 border border-brand-gold/30
+                                                flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-3 h-3 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-white text-sm font-medium">NDA before data review</div>
+                                        <div class="text-slate-400 text-xs mt-0.5">Full confidentiality from day one</div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-sm bg-brand-gold/15 border border-brand-gold/30
+                                                flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-3 h-3 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-white text-sm font-medium">Zero operational disruption</div>
+                                        <div class="text-slate-400 text-xs mt-0.5">Historical invoices only</div>
+                                    </div>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="w-5 h-5 rounded-sm bg-brand-gold/15 border border-brand-gold/30
+                                                flex items-center justify-center flex-shrink-0 mt-0.5">
+                                        <svg class="w-3 h-3 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-white text-sm font-medium">Up to 18 months of lookback</div>
+                                        <div class="text-slate-400 text-xs mt-0.5">Set by carrier contract and federal law</div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Direct email at bottom -->
+                        <div class="pt-6 border-t border-white/8">
+                            <div class="text-[10px] text-slate-400 uppercase tracking-widest mb-2">Direct Line</div>
+                            <a href="mailto:audit@frictionlessoperations.com"
+                               class="text-slate-400 hover:text-brand-gold transition-colors text-sm break-all leading-relaxed">
+                                audit@frictionlessoperations.com
+                            </a>
+                        </div>
+                    </aside>
+
+                    <!-- Form panel -->
+                    <div class="contact-form-panel">
+                        <form id="audit-form" action="https://formspree.io/f/xaqzwnrp" method="POST">
+
+                            <!-- Formspree config fields -->
+                            <input type="hidden" name="_subject" value="New Audit Review Request — Frictionless Operations">
+                            <!-- Spam trap: people never see this field; bots that fill it are dropped by Formspree. -->
+                            <div class="fo-hp">
+                                <label for="fo-gotcha">Leave this field empty</label>
+                                <input type="text" id="fo-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <p class="text-xs text-slate-600 mb-6"><span class="text-red-600" aria-hidden="true">*</span> Required field</p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wide"
+                                           for="name">Full Name <span class="text-red-600" aria-hidden="true">*</span></label>
+                                    <input class="w-full px-4 py-3 text-sm rounded-sm" id="name"
+                                           name="Full_Name" type="text" placeholder="Jane Doe"
+                                           autocomplete="name" required aria-required="true" data-fs-field>
+                                    <span id="err-Full_Name" data-fs-error="Full_Name" class="hidden text-red-600 text-xs mt-1 block"></span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wide"
+                                           for="company">Company Name <span class="text-red-600" aria-hidden="true">*</span></label>
+                                    <input class="w-full px-4 py-3 text-sm rounded-sm" id="company"
+                                           name="Company_Name" type="text" placeholder="Acme Logistics Inc."
+                                           autocomplete="organization" required aria-required="true" data-fs-field>
+                                    <span id="err-Company_Name" data-fs-error="Company_Name" class="hidden text-red-600 text-xs mt-1 block"></span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wide"
+                                           for="email">Business Email <span class="text-red-600" aria-hidden="true">*</span></label>
+                                    <input class="w-full px-4 py-3 text-sm rounded-sm" id="email"
+                                           name="email" type="email" placeholder="jane@company.com"
+                                           autocomplete="email" required aria-required="true" data-fs-field>
+                                    <span id="err-email" data-fs-error="email" class="hidden text-red-600 text-xs mt-1 block"></span>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wide"
+                                           for="phone">
+                                        Phone Number
+                                        <span class="text-slate-500 font-normal normal-case tracking-normal ml-1">(Optional)</span>
+                                    </label>
+                                    <input class="w-full px-4 py-3 text-sm rounded-sm" id="phone"
+                                           name="Phone" type="tel" placeholder="(555) 000-0000"
+                                           autocomplete="tel" data-fs-field>
+                                    <span id="err-Phone" data-fs-error="Phone" class="hidden text-red-600 text-xs mt-1 block"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-xs font-bold text-slate-600 mb-2 uppercase tracking-wide"
+                                       for="spend">Estimated Annual Freight Spend <span class="text-red-600" aria-hidden="true">*</span></label>
+                                <div class="select-wrapper">
+                                    <select class="w-full px-4 py-3 text-sm rounded-sm appearance-none cursor-pointer"
+                                            id="spend" name="Annual_Spend" required aria-required="true" data-fs-field>
+                                        <option value="" disabled selected>Select Spend Range…</option>
+                                        <option value="$5M - $20M">$5M – $20M</option>
+                                        <option value="$20M - $50M">$20M – $50M</option>
+                                        <option value="$50M+">$50M+</option>
+                                    </select>
+                                </div>
+                                <span id="err-Annual_Spend" data-fs-error="Annual_Spend" class="hidden text-red-600 text-xs mt-1 block"></span>
+                            </div>
+
+                            <!-- NDA Attestation Checkbox -->
+                            <div class="mb-8">
+                                <div class="flex items-start p-4 bg-slate-50 border border-slate-200 rounded-sm">
+                                    <div class="flex items-center h-5 mt-0.5 flex-shrink-0">
+                                        <input type="checkbox" id="nda-confirm" name="NDA_Authorization"
+                                               value="Confirmed"
+                                               class="w-4 h-4 border-slate-300 rounded-sm text-brand-navy cursor-pointer"
+                                               required aria-required="true" data-fs-field>
+                                    </div>
+                                    <label for="nda-confirm" class="ml-3 text-sm text-slate-600 cursor-pointer leading-relaxed">
+                                        I understand that Frictionless Operations requires a Mutual Non-Disclosure Agreement (NDA)
+                                        prior to reviewing any historical billing matrices or corporate rate data.
+                                    </label>
+                                </div>
+                                <span id="err-NDA_Authorization" data-fs-error="NDA_Authorization" class="hidden text-red-600 text-xs mt-1 block pl-1"></span>
+                            </div>
+
+                            <button type="submit" id="audit-submit-btn" data-fs-submit-btn
+                                    class="w-full btn-primary px-8 py-4 uppercase tracking-widest text-sm rounded-sm
+                                           font-semibold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                Submit Audit Request
+                            </button>
+                            <p id="form-status" class="sr-only" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div><!-- /.contact-grid -->
+            </div><!-- /.contact-wrapper -->
+        </div><!-- /#contact-grid-wrapper -->
+
+    </div>
+</section>
+
+</main>
+
+<!--include:footer-->
+
+<!-- ═══════════════════════════════════════════════════════
+     STICKY CTA PILL
+═══════════════════════════════════════════════════════ -->
+<div id="sticky-cta" class="fixed bottom-6 right-6 z-20 hidden md:block" aria-hidden="true" inert>
+    <a href="#contact"
+       class="btn-gold flex items-center gap-2.5 px-5 py-3 rounded-sm shadow-xl text-xs font-semibold uppercase tracking-widest">
+        <svg class="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+        </svg>
+        Request Audit
+    </a>
+</div>
+
+</body>
+</html>
