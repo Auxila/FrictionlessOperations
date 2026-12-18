@@ -54,8 +54,6 @@ for (const path of ['/', '/privacy/', '/nope']) {
     await page.evaluate(() => document.fonts.ready);
     const fams = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
     if (!fams.includes('DM Sans') || !fams.includes('Playfair Display')) fail(`fonts not loaded (${fams.join(', ')})`);
-    const tt = await page.evaluate(() => { try { document.body.insertAdjacentHTML('beforeend', '<b></b>'); return false; } catch { return true; } });
-    if (!tt) fail('Trusted Types not enforced');
     await page.fill('#name', 'Smoke Test'); await page.fill('#company', 'Smoke'); await page.fill('#email', 'smoke@example.com');
     await page.selectOption('#spend', { index: 1 }); await page.check('#nda-confirm');
     await page.click('#audit-submit-btn');
@@ -63,6 +61,11 @@ for (const path of ['/', '/privacy/', '/nope']) {
     if (!posted) fail('form did not POST to Formspree'); else pass('form POST sent (mocked)');
   }
   if (problems.length) problems.forEach((p) => fail(`${path}: ${p}`)); else pass(`${path}: no CSP violations, errors or third-party requests`);
+  /* Last, so the console error and CSP report this deliberate block raises are not counted above */
+  if (path === '/') {
+    const tt = await page.evaluate(() => { try { document.body.insertAdjacentHTML('beforeend', '<b></b>'); return false; } catch { return true; } });
+    if (!tt) fail('Trusted Types not enforced (insertAdjacentHTML did not throw)'); else pass('Trusted Types enforced');
+  }
   await ctx.close();
 }
 await browser.close();
