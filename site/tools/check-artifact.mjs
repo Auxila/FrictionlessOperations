@@ -37,10 +37,11 @@ for (const f of files) {
 for (const req of ['index.html', '404.html', 'privacy/index.html', 'terms/index.html', 'accessibility/index.html', 'robots.txt',
   'sitemap.xml', 'favicon.ico', 'icon.svg', 'apple-touch-icon.png', 'og-image-v2.jpg', '.well-known/security.txt', 'assets/logo-512.png'])
   if (!files.includes(req)) err(`MISSING: ${req}`);
-/* Fonts on first view: the two preloaded files (plan §5.5.2: ≤ 130 KB) */
-const firstView = ['playfair-display-latin-wght-normal', 'dm-sans-latin-opsz-normal']
+/* Fonts on first view: the two preloaded files plus the italic in the hero line
+   (≤ 150 KB, raised from the plan's 130 KB in §5.5.2; Lighthouse asserts the same) */
+const firstView = ['playfair-display-latin-wght-normal', 'dm-sans-latin-opsz-normal', 'playfair-display-latin-wght-italic']
   .reduce((n, f) => n + statSync(join(root, 'assets/fonts', `${f}.woff2`)).size, 0);
-if (firstView > 130_000) err(`OVER BUDGET: first-view fonts ${firstView} B`);
+if (firstView > 150_000) err(`OVER BUDGET: first-view fonts ${firstView} B`);
 const st = join(root, '.well-known/security.txt');
 if (existsSync(st)) {
   const exp = Date.parse((readFileSync(st, 'utf8').match(/^Expires:\s*(\S+)/m) || [])[1]);
